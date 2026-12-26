@@ -197,6 +197,52 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:34px 0 46px;colo
   .weekdots{grid-template-columns:repeat(13,1fr);gap:4px}
   .wd{font-size:.48rem;border-radius:5px}
 }
+/* v2: auth, calendar, locking, reminders, mobile nav */
+.syncbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:13px 17px;margin-bottom:16px;font-size:.93rem}
+.syncbar .grow{flex:1;min-width:200px;color:var(--muted)}
+.syncbar b{color:var(--text)}
+.dep.locked{opacity:.45;cursor:not-allowed}
+.dep.locked:hover{transform:none;border-color:var(--line)}
+.dep .lock{font-size:.72rem;color:var(--gold);font-weight:700}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none!important}
+.cal-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.cal-head h3{font-family:'Fraunces',serif;font-size:1.6rem;flex:1;text-align:center}
+.cal-nav{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--text);font-size:1.15rem}
+.cal-nav:hover{background:var(--card2)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.cal-dow{text-align:center;font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--muted);padding:6px 0;text-transform:uppercase}
+.cal-day{min-height:74px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;color:var(--text);
+  text-align:left;transition:.22s;position:relative;display:flex;flex-direction:column;gap:3px}
+.cal-day:hover{border-color:var(--green);transform:translateY(-2px)}
+.cal-day.blank{background:transparent;border-color:transparent;pointer-events:none}
+.cal-day.today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.cal-day.sel{background:linear-gradient(150deg,rgba(46,229,157,.28),rgba(18,183,106,.14));border-color:var(--green)}
+.cal-day .dn{font-weight:800;font-size:.95rem}
+.cal-day .mk{font-size:.68rem;font-weight:800;background:rgba(255,194,75,.2);color:var(--gold);
+  border-radius:6px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-day .mk.done{background:rgba(46,229,157,.25);color:var(--green)}
+.cal-day .mk.preview{background:rgba(255,255,255,.08);color:var(--muted)}
+.cal-detail{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px}
+.auth-tabs{display:flex;gap:8px;margin:16px 0}
+.auth-tabs button{flex:1;padding:12px;border-radius:13px;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--muted);font-weight:800}
+.auth-tabs button.on{background:linear-gradient(135deg,var(--green),var(--green2));color:#04150c;border-color:transparent}
+.auth-err{display:none;background:rgba(255,107,94,.14);border:1px solid var(--red);color:#ffb3ab;border-radius:12px;padding:11px 14px;margin-bottom:14px;font-size:.92rem}
+.bottomnav{display:none}
+@media(max-width:760px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;
+    background:rgba(10,28,19,.92);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;padding:8px;box-shadow:var(--shadow)}
+  .bottomnav a{flex:1;text-align:center;padding:9px 2px;border-radius:14px;font-size:.72rem;font-weight:800;color:var(--muted)}
+  .bottomnav a span{display:block;font-size:1.15rem;line-height:1.2}
+  .bottomnav a:active{background:var(--card2);color:var(--green)}
+  .cal-day{min-height:58px;padding:6px;border-radius:11px}
+  .cal-day .mk{font-size:.58rem;padding:1px 4px}
+  .hero{padding-top:30px}
+  .tracker-card{padding:19px}
+  .dep-grid{max-height:300px}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -207,7 +253,7 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:34px 0 46px;colo
   <a class="logo" href="#top"><span class="logo-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3c-4.4 0-8 3.1-8 7 0 1.2.4 2.4 1 3.4L4 17l3.2-.6C8.4 17.3 10.1 18 12 18c4.4 0 8-3.1 8-7s-3.6-8-8-8Z" fill="#04150c"/><circle cx="9" cy="10" r="1.3" fill="#2ee59d"/><path d="M15.5 12.5c.8.2 1.5-.2 1.5-1s-.7-1.2-1.5-1" stroke="#2ee59d" stroke-width="1.6" stroke-linecap="round"/><path d="M9 5.5h6" stroke="#ffc24b" stroke-width="2" stroke-linecap="round"/></svg></span>
   <span>Gullak<small>Savings Tracker</small></span></a>
   <nav class="nav-links">
-    <a href="#plans" class="hideM">Plans</a><a href="#tracker">My Tracker</a><a href="#builder" class="hideM">Custom</a>
+    <a href="#plans" class="hideM">Plans</a><a href="#tracker">My Tracker</a><a href="#calendar" class="hideM">2027 Calendar</a><a href="#builder" class="hideM">Custom</a><span id="authArea"></span>
     <a href="#plans" class="btn btn-primary btn-sm" style="color:#04150c">Start Saving</a>
   </nav>
 </div></header>
@@ -222,7 +268,7 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:34px 0 46px;colo
         <button class="btn btn-gold" onclick="openPlan('ladder-50-50')">Start the ₹68,900 Challenge →</button>
         <a class="btn btn-ghost" href="#plans">Explore all plans</a>
       </div>
-      <p class="hero-note">Free forever · No bank login · Your data stays on your device · <b>Works on phone, tablet &amp; laptop</b></p>
+      <p class="hero-note">Free forever · No bank login · Login to sync your data across devices · <b>Works on phone, tablet &amp; laptop</b></p>
     </div>
     <div class="feature-card">
       <div class="fc-top"><span class="fc-tag">Featured · 52 Weeks</span><span style="color:var(--muted);font-weight:700;font-size:.85rem">Week 1 = ₹50</span></div>
@@ -248,7 +294,19 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 
   <section id="tracker">
     <div class="sec-head"><h2>My Tracker</h2><p>Your active challenges live here. Tap any week to mark it saved — missed a week? Just complete it with the next one.</p></div>
+    <div class="syncbar" id="syncBar"></div>
     <div id="trackerList"></div>
+  </section>
+
+  <section id="calendar">
+    <div class="sec-head"><h2>2027 Savings Calendar</h2><p>Real calendar dates for every deposit — daily, weekly or monthly. A deposit <b style="color:var(--text)">unlocks only on its date</b>, so you can't tick next week or next month early. Save on the day, tick on the day.</p></div>
+    <div class="cal-head">
+      <button class="cal-nav" onclick="moveMonth(-1)" aria-label="Previous month">‹</button>
+      <h3 id="calTitle"></h3>
+      <button class="cal-nav" onclick="moveMonth(1)" aria-label="Next month">›</button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-detail" id="calDetail"></div>
   </section>
 
   <section id="plans">
@@ -305,6 +363,29 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
   <div class="modal" id="modalBox"></div>
 </div>
+<div class="modal-bg" id="authBg" onclick="if(event.target===this)closeAuth()">
+  <div class="modal" style="max-width:480px">
+    <button class="close" onclick="closeAuth()" aria-label="Close">✕</button>
+    <span style="font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--green)">Gullak Account</span>
+    <h3 id="authTitle">Welcome back</h3>
+    <p style="color:var(--muted)">Your plans and ticks are saved to <b style="color:var(--text)">your login only</b> in a free cloud database — open Gullak on any phone or laptop and your savings are there.</p>
+    <div class="auth-tabs">
+      <button id="tabLogin" class="on" onclick="setAuthMode('login')">Log in</button>
+      <button id="tabSignup" onclick="setAuthMode('signup')">Create account</button>
+    </div>
+    <div class="auth-err" id="authErr"></div>
+    <div class="field" id="nameField" style="display:none"><label>Your name</label><input id="authName" autocomplete="name" placeholder="e.g. Samarpit"></div>
+    <div class="field"><label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+    <div class="field"><label>Password</label><input id="authPass" type="password" autocomplete="current-password" placeholder="Minimum 8 characters"></div>
+    <button class="btn btn-primary" style="width:100%" id="authBtn" onclick="submitAuth()">Log in →</button>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:13px;text-align:center">Free forever · Password stored securely (hashed) · Nobody else can see your data</p>
+  </div>
+</div>
+<nav class="bottomnav">
+  <a href="#top"><span>🐷</span>Home</a><a href="#tracker"><span>✅</span>Tracker</a>
+  <a href="#calendar"><span>📅</span>Calendar</a><a href="#plans"><span>🎯</span>Plans</a>
+  <a href="#" onclick="event.preventDefault();authNavTap()"><span>👤</span><span id="bnAuth" style="display:inline;font-size:.72rem">Login</span></a>
+</nav>
 <div class="toast" id="toast"></div>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0%" stop-color="#2ee59d"/><stop offset="100%" stop-color="#ffc24b"/></linearGradient></defs></svg>
@@ -407,7 +488,7 @@ const planById = id => PLANS.find(p=>p.id===id);
 const LS_KEY = "gullak_v1";
 let state = {active:[]};
 try{ state = JSON.parse(localStorage.getItem(LS_KEY)) || {active:[]}; }catch(e){ state={active:[]}; }
-function saveState(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+function saveState(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); queueSync(); if(typeof renderCalendar==="function") renderCalendar(); }
 
 /* ---------- Dates ---------- */
 function addPeriod(date, period, n){
@@ -415,10 +496,23 @@ function addPeriod(date, period, n){
   if(period==="day") d.setDate(d.getDate()+n);
   else if(period==="week") d.setDate(d.getDate()+7*n);
   else if(period==="biweek") d.setDate(d.getDate()+14*n);
-  else if(period==="month") d.setMonth(d.getMonth()+n);
+  else if(period==="month"){ const day=d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+n);
+    const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(); d.setDate(Math.min(day,last)); }
   return d;
 }
 const fmtDate = d => d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const dateKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const todayKey = () => dateKey(new Date());
+function depositDateOf(t,i){ return addPeriod(new Date(t.startDate+"T00:00:00"), t.period, i); }
+function isLocked(t,i){ return dateKey(depositDateOf(t,i)) > todayKey(); }
+function periodRange(t,i){
+  const d=depositDateOf(t,i);
+  if(t.period==="day") return fmtDate(d);
+  if(t.period==="month") return d.toLocaleDateString("en-IN",{month:"long",year:"numeric"})+" · "+fmtDate(d);
+  const end=addPeriod(d,"day",t.period==="week"?6:13);
+  const f=x=>x.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  return `${f(d)} – ${f(end)} ${end.getFullYear()}`;
+}
 function nextJan1(){ const now=new Date(); return (now.getMonth()===11||now.getMonth()===0)
   ? `${now.getMonth()===11?now.getFullYear()+1:now.getFullYear()}-01-01`
   : now.toISOString().slice(0,10); }
@@ -486,11 +580,18 @@ $("moreBtn").addEventListener("click",()=>{showCount+=24;renderPlans();});
 
 /* ---------- Plan modal / start ---------- */
 let modalPlan=null;
+function schedRows(p,startStr){
+  const start=new Date((startStr||todayKey())+"T00:00:00");
+  return p.amounts.map((a,i)=>{ const d=addPeriod(start,p.period,i);
+    const range=p.period==="month"?d.toLocaleDateString("en-IN",{month:"short",year:"numeric"})
+      :d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"2-digit"});
+    return `<div><span>${PERIOD[p.period].label} ${i+1} · ${range}</span><b>${INR(a)}</b></div>`; }).join("");
+}
 function openPlan(id, focusStart){
   const p=planById(id); if(!p)return; modalPlan=p;
   const per=PERIOD[p.period];
   const startDefault = p.id==="ladder-50-50" ? nextJan1() : new Date().toISOString().slice(0,10);
-  const rows=p.amounts.map((a,i)=>`<div><span>${per.label} ${i+1}</span><b>${INR(a)}</b></div>`).join("");
+  const rows=schedRows(p,startDefault);
   $("modalBox").innerHTML=`
     <button class="close" onclick="closeModal()" aria-label="Close">✕</button>
     <span class="cat" style="font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:${p.accent}">${p.cat}</span>
@@ -502,9 +603,9 @@ function openPlan(id, focusStart){
       <div class="tc-num"><div class="v">${INR(p.total/p.count)}</div><div class="k">Average</div></div>
     </div>
     <label style="font-weight:700;color:var(--muted);font-size:.9rem">Full schedule</label>
-    <div class="sched">${rows}</div>
+    <div class="sched" id="schedBox">${rows}</div>
     <div class="field"><label>Start date ${p.id==="ladder-50-50"?"(January plan — change if you like)":""}</label>
-    <input type="date" id="startDate" value="${startDefault}"></div>
+    <input type="date" id="startDate" value="${startDefault}" onchange="document.getElementById('schedBox').innerHTML=schedRows(modalPlan,this.value)"></div>
     <button class="btn btn-primary" style="width:100%" onclick="startPlan()">Start this plan — save ${INR(p.total)} →</button>
     <p style="color:var(--muted);font-size:.85rem;margin-top:12px;text-align:center">Free · No sign-up · Progress saved on this device</p>`;
   $("modalBg").classList.add("open"); document.body.style.overflow="hidden";
@@ -539,6 +640,7 @@ function trackerStats(t){
     endDate:addPeriod(start,t.period,t.amounts.length-1)};
 }
 function renderTracker(){
+  renderSyncBar();
   const box=$("trackerList");
   const grandSaved=state.active.reduce((s,t)=>s+trackerStats(t).saved,0);
   $("statSaved").textContent=INR(grandSaved);
@@ -557,10 +659,13 @@ function renderTracker(){
       .map(([th,label])=>`<span class="badge ${s.pct>=th?"earned":""}">${label}</span>`).join("");
     const deps=t.amounts.map((a,i)=>{
       const d=addPeriod(s.start,t.period,i), today=new Date(); today.setHours(0,0,0,0);
-      const cls=(i in t.done)?"done":(i===s.nextIdx?"due":(d<today?"overdue":""));
-      return `<button class="dep ${cls}" onclick="toggleDep('${t.uid}',${i})" title="${fmtDate(d)}">
-        <div class="w">${per.label} ${i+1} ${i in t.done?"✓":""}</div><div class="a">${INR(a)}</div>
-        <div class="d">${d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</div></button>`;
+      const locked=isLocked(t,i) && !(i in t.done);
+      const cls=(i in t.done)?"done":(locked?"locked":(i===s.nextIdx?"due":(d<today?"overdue":"")));
+      return `<button class="dep ${cls}" ${locked?"disabled":""} onclick="toggleDep('${t.uid}',${i})"
+        title="${locked?"Unlocks on "+fmtDate(d):periodRange(t,i)}">
+        <div class="w">${per.label} ${i+1} ${i in t.done?"✓":locked?"🔒":""}</div><div class="a">${INR(a)}</div>
+        <div class="d">${d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"2-digit"})}</div>
+        ${locked?`<div class="lock">opens ${d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</div>`:""}</button>`;
     }).join("");
     return `<article class="tracker-card">
       <div class="tc-head">
@@ -580,13 +685,17 @@ function renderTracker(){
           </div></div>
       </div>
       ${next?`<div class="nextdue"><div><div style="font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--gold)">NEXT DEPOSIT · ${per.label.toUpperCase()} ${next.idx+1}</div>
-        <div class="amt">${INR(next.amt)}</div><div class="when">Due ${fmtDate(next.date)}</div></div>
-        <button class="btn btn-primary" onclick="toggleDep('${t.uid}',${next.idx})">I saved it ✓</button></div>`
+        <div class="amt">${INR(next.amt)}</div><div class="when">${periodRange(t,next.idx)}${isLocked(t,next.idx)?` · 🔒 unlocks in ${Math.ceil((next.date-new Date().setHours(0,0,0,0))/86400000)} day(s)`:" · due now"}</div></div>
+        ${isLocked(t,next.idx)
+          ?`<button class="btn btn-ghost" disabled>🔒 Opens ${fmtDate(next.date)}</button>`
+          :`<button class="btn btn-primary" onclick="toggleDep('${t.uid}',${next.idx})">I saved it ✓</button>`}</div>`
       :`<div class="nextdue"><div class="amt">👑 Goal complete — ${INR(s.total)} saved!</div></div>`}
       <div class="bar"><i style="width:${s.pct}%"></i></div>
       <div class="dep-grid">${deps}</div>
       <div class="badges">${badges}</div>
       <div class="tc-actions">
+        <button class="btn btn-ghost btn-sm" onclick="downloadICS('${t.uid}')">📅 Add to my calendar</button>
+        <button class="btn btn-ghost btn-sm" onclick="enableReminders()">🔔 Remind me</button>
         <button class="btn btn-ghost btn-sm" onclick="exportCSV('${t.uid}')">⬇ Export CSV</button>
         <button class="btn btn-ghost btn-sm" onclick="sharePlan('${t.uid}')">↗ Share progress</button>
         <button class="btn btn-ghost btn-sm" onclick="resetPlan('${t.uid}')">↺ Reset ticks</button>
@@ -596,6 +705,7 @@ function renderTracker(){
 }
 function toggleDep(uid,i){
   const t=state.active.find(x=>x.uid===uid); if(!t)return;
+  if(!(i in t.done) && isLocked(t,i)){ toast(`🔒 This deposit unlocks on ${fmtDate(depositDateOf(t,i))}. Save on that day, tick on that day!`); return; }
   const before=trackerStats(t).pct;
   if(i in t.done){ delete t.done[i]; toast(`Unmarked ${PERIOD[t.period].label} ${i+1} (${INR(t.amounts[i])}).`); }
   else{ t.done[i]=new Date().toISOString();
@@ -647,6 +757,208 @@ function startCustom(){
   document.getElementById("tracker").scrollIntoView({behavior:"smooth"});
 }
 
+
+/* ---------- Account, cloud sync (free Neon database via /api) ---------- */
+let currentUser=null, authMode="login", syncTimer=null, syncStatus="guest";
+async function api(path, opts={}){
+  const res=await fetch(path,{headers:{"Content-Type":"application/json"},credentials:"same-origin",...opts});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.error||"Something went wrong. Try again.");
+  return data;
+}
+function renderAuthArea(){
+  $("authArea").innerHTML = currentUser
+    ? `<button class="btn btn-ghost btn-sm" onclick="logout()" title="${currentUser.email}">👤 ${currentUser.name.split(" ")[0]} · Logout</button>`
+    : `<button class="btn btn-gold btn-sm" onclick="openAuth()">Login / Sign up</button>`;
+  const bn=$("bnAuth"); if(bn) bn.textContent=currentUser?currentUser.name.split(" ")[0]:"Login";
+}
+function authNavTap(){ if(currentUser){ if(confirm(`Logged in as ${currentUser.email}. Log out?`)) logout(); } else openAuth(); }
+function renderSyncBar(){
+  const bar=$("syncBar"); if(!bar) return;
+  if(currentUser){
+    bar.innerHTML=`<span style="font-size:1.3rem">☁️</span><span class="grow"><b>Synced to your account</b> (${currentUser.email}) — your plans &amp; ticks are saved in the cloud database, only for your login. Open Gullak on any device and log in to continue. ${syncStatus==="syncing"?"· Saving…":syncStatus==="error"?"· <b style='color:var(--red)'>Sync failed, will retry</b>":"· ✓ Saved"}</span>
+    <button class="btn btn-ghost btn-sm" onclick="enableReminders()">🔔 Enable reminders</button>
+    <button class="btn btn-ghost btn-sm" style="color:var(--red)" onclick="deleteAccount()">Delete account</button>`;
+  }else{
+    bar.innerHTML=`<span style="font-size:1.3rem">👤</span><span class="grow"><b>Guest mode</b> — progress is only on this device. Create a free account and your savings data is saved to <b>your login only</b>, on every device.</span>
+    <button class="btn btn-gold btn-sm" onclick="openAuth('signup')">Create free account</button>`;
+  }
+}
+function queueSync(){
+  if(!currentUser) return;
+  syncStatus="syncing"; renderSyncBar();
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(async()=>{
+    try{ await api("/api/state",{method:"PUT",body:JSON.stringify({state})}); syncStatus="saved"; }
+    catch(e){ syncStatus="error"; }
+    renderSyncBar();
+  },700);
+}
+function mergeStates(local, cloud){
+  const byUid={};
+  [...(cloud.active||[]),...(local.active||[])].forEach(t=>{
+    if(!byUid[t.uid]) byUid[t.uid]=t;
+    else byUid[t.uid].done={...byUid[t.uid].done,...t.done};
+  });
+  return {active:Object.values(byUid)};
+}
+async function loadCloudAndMerge(){
+  const {state:cloud}=await api("/api/state");
+  state=mergeStates(state, cloud||{active:[]});
+  localStorage.setItem(LS_KEY,JSON.stringify(state));
+  renderTracker(); renderCalendar(); queueSync();
+}
+async function checkAuth(){
+  try{
+    const {user}=await api("/api/auth");
+    currentUser=user; renderAuthArea();
+    if(user) await loadCloudAndMerge(); else renderSyncBar();
+  }catch(e){ renderAuthArea(); renderSyncBar(); }
+}
+function openAuth(mode){ setAuthMode(mode||"login"); $("authBg").classList.add("open"); document.body.style.overflow="hidden"; }
+function closeAuth(){ $("authBg").classList.remove("open"); document.body.style.overflow=""; }
+function setAuthMode(mode){
+  authMode=mode;
+  $("tabLogin").classList.toggle("on",mode==="login");
+  $("tabSignup").classList.toggle("on",mode==="signup");
+  $("nameField").style.display=mode==="signup"?"":"none";
+  $("authTitle").textContent=mode==="signup"?"Create your Gullak account":"Welcome back";
+  $("authBtn").textContent=mode==="signup"?"Create account & save my plans →":"Log in →";
+  $("authPass").autocomplete=mode==="signup"?"new-password":"current-password";
+  $("authErr").style.display="none";
+}
+async function submitAuth(){
+  const btn=$("authBtn"); btn.disabled=true; btn.textContent="Please wait…";
+  try{
+    const {user}=await api("/api/auth",{method:"POST",body:JSON.stringify({
+      action:authMode, name:$("authName").value, email:$("authEmail").value, password:$("authPass").value})});
+    currentUser=user; renderAuthArea(); closeAuth();
+    await loadCloudAndMerge(); confetti();
+    toast(`🎉 Welcome, ${user.name.split(" ")[0]}! Your savings now sync to your account.`);
+    document.getElementById("tracker").scrollIntoView({behavior:"smooth"});
+  }catch(e){
+    const err=$("authErr"); err.textContent=e.message; err.style.display="block";
+  }finally{ btn.disabled=false; setAuthMode(authMode); }
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter" && $("authBg").classList.contains("open")) submitAuth();
+});
+async function deleteAccount(){
+  const pw=prompt("Delete your Gullak account and ALL saved plans? Enter your password to confirm:");
+  if(!pw) return;
+  try{ await api("/api/auth",{method:"POST",body:JSON.stringify({action:"delete",password:pw})});
+    currentUser=null; state={active:[]}; localStorage.setItem(LS_KEY,JSON.stringify(state));
+    renderAuthArea(); renderTracker(); renderCalendar(); toast("Account and data deleted.");
+  }catch(e){ toast(e.message); }
+}
+async function logout(){
+  try{ await api("/api/auth",{method:"POST",body:JSON.stringify({action:"logout"})}); }catch(e){}
+  currentUser=null; syncStatus="guest"; renderAuthArea(); renderSyncBar();
+  toast("Logged out. Your data stays safe in your account — log in anytime to see it.");
+}
+
+/* ---------- 2027 calendar ---------- */
+let calCursor=(()=>{ const n=new Date(); return n.getFullYear()<2027?{y:2027,m:0}:{y:n.getFullYear(),m:n.getMonth()}; })();
+let calSelected=null;
+function moveMonth(d){ calCursor.m+=d; if(calCursor.m<0){calCursor.m=11;calCursor.y--;} if(calCursor.m>11){calCursor.m=0;calCursor.y++;} renderCalendar(); }
+function depositsOn(key){
+  const out=[];
+  state.active.forEach(t=>t.amounts.forEach((amt,i)=>{
+    if(dateKey(depositDateOf(t,i))===key) out.push({t,amt,i,done:i in t.done});
+  }));
+  return out;
+}
+function renderCalendar(){
+  const grid=$("calGrid"); if(!grid) return;
+  const {y,m}=calCursor;
+  $("calTitle").textContent=new Date(y,m,1).toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+  const first=new Date(y,m,1), startBlank=(first.getDay()+6)%7, days=new Date(y,m+1,0).getDate();
+  const preview=!state.active.length;
+  let html=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="cal-dow">${d}</div>`).join("");
+  for(let i=0;i<startBlank;i++) html+=`<div class="cal-day blank"></div>`;
+  for(let d=1;d<=days;d++){
+    const key=dateKey(new Date(y,m,d));
+    let marks="";
+    if(preview){
+      // preview: featured ₹50 ladder from 1 Jan 2027
+      const start=new Date(2027,0,1), diff=Math.round((new Date(y,m,d)-start)/86400000);
+      if(diff>=0 && diff%7===0 && diff/7<52) marks=`<span class="mk preview">₹${50*(diff/7+1)}</span>`;
+    }else{
+      marks=depositsOn(key).slice(0,2).map(x=>`<span class="mk ${x.done?"done":""}">${x.done?"✓ ":""}${INR(x.amt)}</span>`).join("");
+    }
+    html+=`<button class="cal-day ${key===todayKey()?"today":""} ${key===calSelected?"sel":""}" onclick="selectDay('${key}')">
+      <span class="dn">${d}</span>${marks}</button>`;
+  }
+  grid.innerHTML=html;
+  renderCalDetail(preview);
+}
+function selectDay(key){ calSelected=key; renderCalendar(); }
+function renderCalDetail(preview){
+  const box=$("calDetail"); if(!box) return;
+  const key=calSelected||todayKey();
+  const date=new Date(key+"T00:00:00");
+  const title=date.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  if(preview){
+    box.innerHTML=`<b>${title}</b><p style="color:var(--muted);margin-top:5px">Previewing the ₹50 ladder from 1 Jan 2027 (gold amounts = that week's deposit). Start a plan and this calendar shows <b style="color:var(--text)">your</b> real deposit dates — daily, weekly or monthly.</p>
+    <button class="btn btn-gold btn-sm" style="margin-top:11px" onclick="openPlan('ladder-50-50')">Start the ₹68,900 challenge</button>`;
+    return;
+  }
+  const list=depositsOn(key);
+  box.innerHTML=`<b>${title}</b>`+(list.length?list.map(x=>`
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:11px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:13px;padding:12px 15px">
+      <span style="flex:1;min-width:180px"><b>${INR(x.amt)}</b> · ${x.t.name}<br><span style="color:var(--muted);font-size:.86rem">${PERIOD[x.t.period].label} ${x.i+1} · ${periodRange(x.t,x.i)}</span></span>
+      ${x.done?`<span class="badge earned">✓ Saved</span>`
+        :key>todayKey()?`<span class="badge">🔒 Unlocks on this date</span>`
+        :`<button class="btn btn-primary btn-sm" onclick="toggleDep('${x.t.uid}',${x.i})">I saved it ✓</button>`}
+    </div>`).join("")
+    :`<p style="color:var(--muted);margin-top:5px">No deposit due this day. Rest day — your gullak is growing quietly. 🐷</p>`);
+}
+
+/* ---------- Reminders: push notifications + real calendar file ---------- */
+function urlB64ToUint8(base64){
+  const pad="=".repeat((4-base64.length%4)%4);
+  const raw=atob((base64+pad).replace(/-/g,"+").replace(/_/g,"/"));
+  return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
+}
+async function enableReminders(){
+  if(!currentUser){ openAuth("signup"); toast("Create a free account first — reminders are tied to your login."); return; }
+  if(!("serviceWorker" in navigator) || !("PushManager" in window)){
+    toast("This browser can't do push. Use 📅 Add to my calendar instead — that always works."); return;
+  }
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=="granted"){ toast("Notifications are blocked. Allow them in browser settings, or use 📅 Add to my calendar."); return; }
+    const reg=await navigator.serviceWorker.ready;
+    const {publicKey}=await api("/api/push");
+    const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8(publicKey)});
+    await api("/api/push",{method:"POST",body:JSON.stringify({subscription:sub.toJSON()})});
+    toast("🔔 Reminders on! Every morning at 9 AM we'll nudge you if a deposit is due.");
+    reg.showNotification("Gullak reminders on 🐷",{body:"We'll remind you at 9 AM on deposit days. ₹50 se shuru!",icon:"icon.svg"});
+  }catch(e){ toast("Couldn't enable push here. Tip: install Gullak to your home screen, or use 📅 Add to my calendar."); }
+}
+function icsEscape(t){ return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
+function downloadICS(uid){
+  const plans=uid?state.active.filter(t=>t.uid===uid):state.active;
+  if(!plans.length){ toast("Start a plan first, then add it to your calendar."); return; }
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Gullak//Savings Tracker//EN\r\nCALSCALE:GREGORIAN\r\n";
+  plans.forEach(t=>t.amounts.forEach((amt,i)=>{
+    if(i in t.done) return;
+    const d=depositDateOf(t,i);
+    const start=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}T033000Z`; // 9:00 AM IST
+    const end=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}T034500Z`;
+    ics+=`BEGIN:VEVENT\r\nUID:${t.uid}-${i}@gullak\r\nDTSTAMP:${stamp}\r\nDTSTART:${start}\r\nDTEND:${end}\r\n`
+      +`SUMMARY:${icsEscape(`🐷 Gullak: save ${INR(amt)} (${t.name}, ${PERIOD[t.period].label} ${i+1})`)}\r\n`
+      +`DESCRIPTION:${icsEscape(`Save ${INR(amt)} today, then tick it in Gullak: https://gullak-savings-tracker.vercel.app/#tracker`)}\r\n`
+      +`BEGIN:VALARM\r\nTRIGGER:-PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:Gullak deposit due\r\nEND:VALARM\r\nEND:VEVENT\r\n`;
+  }));
+  ics+="END:VCALENDAR\r\n";
+  const blob=new Blob([ics],{type:"text/calendar"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="gullak-savings-calendar.ics"; a.click(); URL.revokeObjectURL(a.href);
+  toast("📅 Calendar file downloaded — open it to add every deposit + 9 AM reminder to Google/Apple Calendar.");
+}
+
 /* ---------- Hero + init ---------- */
 (function init(){
   $("statPlans").textContent=PLANS.length+"+";
@@ -661,7 +973,7 @@ function startCustom(){
     const size=22+Math.random()*38; c.style.width=c.style.height=size+"px"; c.style.fontSize=size*.5+"px";
     c.style.left=Math.random()*100+"%"; c.style.animationDuration=(16+Math.random()*22)+"s";
     c.style.animationDelay=(-Math.random()*24)+"s"; cf.appendChild(c); }
-  renderChips(); renderPlans(); renderTracker(); renderBuilder();
+  renderChips(); renderPlans(); renderTracker(); renderBuilder(); renderCalendar(); renderAuthArea(); checkAuth();
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>
