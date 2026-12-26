@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gullak — 52-Week Savings Tracker | ₹50 se shuru, 1 saal mein ₹68,900</title>
+<meta name="description" content="Track the viral ₹50 weekly savings challenge (₹68,900 in 52 weeks) plus 190+ savings plans — daily, weekly, monthly, reverse and goal plans. Free, works on every device.">
+<meta name="theme-color" content="#07130e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07130e; --bg2:#0b1f16; --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.12); --text:#f2f7f3; --muted:#a7bcae; --green:#2ee59d; --green2:#12b76a;
+  --gold:#ffc24b; --red:#ff6b5e; --cyan:#4dd8ff; --violet:#b18cff; --radius:20px;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55}
+::selection{background:var(--green);color:#04150c}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none}
+input,select{font-family:inherit}
+.aurora{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(46,229,157,.28),transparent 60%),
+  radial-gradient(800px 500px at -10% 25%,rgba(255,194,75,.16),transparent 60%),
+  radial-gradient(700px 600px at 55% 110%,rgba(77,216,255,.14),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));}
+.coinfield{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.coin{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffc24b 55%,#d9930d);color:#7a5200;
+  display:flex;align-items:center;justify-content:center;font-weight:800;opacity:.16;animation:floatUp linear infinite;box-shadow:inset 0 0 0 3px rgba(122,82,0,.35)}
+@keyframes floatUp{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(340deg)}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(7,19,14,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,var(--green),var(--green2));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(46,229,157,.35);animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.logo small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.nav-links{margin-left:auto;display:flex;gap:6px;align-items:center}
+.nav-links a{padding:9px 14px;border-radius:999px;font-weight:600;font-size:.92rem;color:var(--muted);transition:.25s}
+.nav-links a:hover{color:var(--text);background:var(--card2)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:800;font-size:.98rem;transition:.25s;justify-content:center}
+.btn-primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#04150c;box-shadow:0 14px 34px rgba(46,229,157,.35)}
+.btn-primary:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 20px 44px rgba(46,229,157,.45)}
+.btn-gold{background:linear-gradient(135deg,#ffd97a,var(--gold));color:#3d2a00;box-shadow:0 14px 34px rgba(255,194,75,.3)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--card2);transform:translateY(-1px)}
+.btn-sm{padding:9px 16px;font-size:.88rem}
+.hero{padding:64px 0 34px;display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,194,75,.13);border:1px solid rgba(255,194,75,.4);color:var(--gold);
+  padding:7px 14px;border-radius:999px;font-weight:700;font-size:.82rem;letter-spacing:.04em;animation:fadeUp .7s both}
+h1{font-family:'Fraunces',serif;font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.04;letter-spacing:-.015em;margin:20px 0 16px;animation:fadeUp .7s .08s both}
+h1 .hl{background:linear-gradient(92deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .gold{background:linear-gradient(92deg,#ffd97a,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:1.13rem;max-width:560px;animation:fadeUp .7s .16s both}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;animation:fadeUp .7s .24s both}
+.hero-note{margin-top:16px;color:var(--muted);font-size:.9rem;animation:fadeUp .7s .3s both}
+.hero-note b{color:var(--green)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.feature-card{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:28px;
+  padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden;animation:fadeUp .8s .15s both}
+.feature-card::before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(closest-side,rgba(46,229,157,.35),transparent);filter:blur(10px)}
+.fc-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.fc-tag{background:var(--red);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.12em;padding:6px 11px;border-radius:999px;text-transform:uppercase}
+.fc-total{font-family:'Fraunces',serif;font-size:clamp(2.6rem,5vw,3.6rem);font-weight:800;line-height:1;margin:14px 0 4px;position:relative}
+.fc-sub{color:var(--muted);position:relative}
+.weekdots{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin:22px 0;position:relative}
+.wd{aspect-ratio:1;border-radius:7px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:700;color:var(--muted);transition:.3s}
+.wd.hot{background:linear-gradient(140deg,var(--green),var(--green2));color:#04150c;box-shadow:0 4px 14px rgba(46,229,157,.4)}
+.fc-rows{position:relative;display:grid;gap:9px;margin-bottom:22px}
+.fc-row{display:flex;justify-content:space-between;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:13px;padding:11px 15px;font-size:.94rem}
+.fc-row b{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;transition:.3s}
+.stat:hover{transform:translateY(-4px);background:var(--card2)}
+.stat .num{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:800;color:var(--green)}
+.stat .lbl{color:var(--muted);font-size:.85rem;font-weight:600}
+section{padding:56px 0 8px}
+.sec-head{max-width:720px;margin-bottom:28px}
+.sec-head h2{font-family:'Fraunces',serif;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.12;margin-bottom:10px}
+.sec-head p{color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:14px}
+.toolbar input[type=search],.toolbar select{background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 14px;font-size:.94rem;outline:none}
+.toolbar input[type=search]{flex:1;min-width:180px}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--green)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{padding:8px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:.86rem;transition:.25s}
+.chip:hover{color:var(--text);transform:translateY(-1px)}
+.chip.on{background:linear-gradient(135deg,var(--green),var(--green2));color:#04150c;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px}
+.plan{background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:var(--radius);
+  padding:21px;display:flex;flex-direction:column;gap:9px;transition:.3s;animation:fadeUp .55s both;position:relative;overflow:hidden}
+.plan::after{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent,var(--green));opacity:.9}
+.plan:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.3);box-shadow:var(--shadow)}
+.plan .cat{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent,var(--green));
+  background:rgba(255,255,255,.07);padding:5px 10px;border-radius:999px}
+.plan h3{font-size:1.12rem;line-height:1.3}
+.plan .desc{color:var(--muted);font-size:.9rem;flex:1}
+.plan .total{font-family:'Fraunces',serif;font-size:2rem;font-weight:800;line-height:1}
+.plan .total small{font-size:.8rem;color:var(--muted);font-family:'Plus Jakarta Sans';font-weight:600}
+.plan .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem;color:var(--muted);font-weight:600}
+.plan .meta span{background:rgba(0,0,0,.28);padding:4px 9px;border-radius:8px}
+.dots{letter-spacing:2px;color:var(--gold);font-size:.8rem}
+.plan .actions{display:flex;gap:8px;margin-top:6px}
+.plan .actions .btn{flex:1}
+.empty{text-align:center;padding:54px 20px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+.empty .big{font-size:2.6rem;margin-bottom:8px}
+.tracker-card{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:26px;padding:26px;margin-bottom:20px;box-shadow:var(--shadow);animation:fadeUp .6s both}
+.tc-head{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.ringwrap{position:relative;width:132px;height:132px;flex:none}
+.ringwrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.12);stroke-width:11}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-center .pct{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:800}
+.ring-center .of{font-size:.7rem;color:var(--muted);font-weight:700;letter-spacing:.08em}
+.tc-main{flex:1;min-width:240px}
+.tc-main h3{font-size:1.4rem;margin-bottom:4px}
+.tc-sub{color:var(--muted);font-size:.93rem}
+.tc-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:18px 0}
+.tc-num{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.tc-num .v{font-weight:800;font-size:1.14rem}
+.tc-num .k{color:var(--muted);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.nextdue{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,rgba(46,229,157,.16),rgba(255,194,75,.12));
+  border:1px solid rgba(46,229,157,.4);border-radius:16px;padding:15px 18px;margin-bottom:18px}
+.nextdue .amt{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:800;color:var(--green)}
+.nextdue .when{color:var(--muted);font-size:.92rem}
+.nextdue .btn{margin-left:auto}
+.bar{height:13px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green2),var(--green),var(--gold));
+  background-size:200% 100%;animation:shimmer 2.4s linear infinite;transition:width 1s cubic-bezier(.22,1,.36,1)}
+@keyframes shimmer{to{background-position:-200% 0}}
+.dep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:340px;overflow:auto;padding-right:4px}
+.dep{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:13px;padding:10px 8px;text-align:center;color:var(--text);transition:.22s;position:relative}
+.dep:hover{transform:translateY(-2px);border-color:var(--green)}
+.dep .w{font-size:.68rem;font-weight:800;letter-spacing:.09em;color:var(--muted);text-transform:uppercase}
+.dep .a{font-weight:800;font-size:.98rem}
+.dep .d{font-size:.7rem;color:var(--muted)}
+.dep.done{background:linear-gradient(150deg,rgba(46,229,157,.3),rgba(18,183,106,.18));border-color:var(--green)}
+.dep.done .w{color:var(--green)}
+.dep.due{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 8px 20px rgba(255,194,75,.18)}
+.dep.overdue{border-color:var(--red)}
+.tc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted)}
+.badge.earned{background:rgba(255,194,75,.16);border-color:var(--gold);color:var(--gold)}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px;color:var(--muted)}
+.field input,.field select{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:13px 15px;font-size:1rem;outline:none}
+.field input:focus,.field select:focus{border-color:var(--green)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.preview{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px}
+.preview .pt{font-family:'Fraunces',serif;font-size:2.7rem;font-weight:800;color:var(--green);line-height:1.05}
+.preview .ps{color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.3s}
+.rule:hover{transform:translateY(-4px);background:var(--card2)}
+.rule .ic{font-size:1.7rem;margin-bottom:9px}
+.rule h3{margin-bottom:5px}
+.rule p{color:var(--muted);font-size:.93rem}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:.9rem}
+.modal-bg{position:fixed;inset:0;background:rgba(2,8,5,.78);backdrop-filter:blur(8px);z-index:90;display:none;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:linear-gradient(170deg,#10281b,#08170f);border:1px solid var(--line);border-radius:28px 28px 0 0;width:min(760px,100%);
+  max-height:92vh;overflow:auto;padding:30px;animation:slideUp .4s cubic-bezier(.22,1,.36,1);box-shadow:var(--shadow)}
+@keyframes slideUp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){.modal-bg{align-items:center;padding:22px}.modal{border-radius:28px}}
+.modal h3{font-family:'Fraunces',serif;font-size:1.9rem;line-height:1.15;margin:8px 0}
+.modal .close{float:right;width:40px;height:40px;border-radius:50%;background:var(--card2);color:var(--text);font-size:1.1rem}
+.sched{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:300px;overflow:auto;margin:16px 0;padding-right:4px}
+.sched div{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center;font-size:.86rem}
+.sched b{display:block;font-size:.98rem}
+.sched span{color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:#0e2a1b;border:1px solid var(--green);color:var(--text);
+  padding:14px 22px;border-radius:999px;font-weight:700;z-index:120;transition:.45s cubic-bezier(.22,1,.36,1);box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:110}
+.showmore{display:flex;justify-content:center;margin:26px 0}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:40px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .builder{grid-template-columns:1fr}
+  .nav-links a.hideM{display:none}
+}
+@media(max-width:520px){
+  .wrap{padding:0 15px}
+  .nav-links a{padding:8px 10px;font-size:.86rem}
+  .btn{padding:12px 19px}
+  .dep-grid{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+  .nextdue .btn{margin-left:0;width:100%}
+  .weekdots{grid-template-columns:repeat(13,1fr);gap:4px}
+  .wd{font-size:.48rem;border-radius:5px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="aurora"></div><div class="coinfield" id="coinfield"></div>
+<canvas id="confetti"></canvas>
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><span class="logo-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3c-4.4 0-8 3.1-8 7 0 1.2.4 2.4 1 3.4L4 17l3.2-.6C8.4 17.3 10.1 18 12 18c4.4 0 8-3.1 8-7s-3.6-8-8-8Z" fill="#04150c"/><circle cx="9" cy="10" r="1.3" fill="#2ee59d"/><path d="M15.5 12.5c.8.2 1.5-.2 1.5-1s-.7-1.2-1.5-1" stroke="#2ee59d" stroke-width="1.6" stroke-linecap="round"/><path d="M9 5.5h6" stroke="#ffc24b" stroke-width="2" stroke-linecap="round"/></svg></span>
+  <span>Gullak<small>Savings Tracker</small></span></a>
+  <nav class="nav-links">
+    <a href="#plans" class="hideM">Plans</a><a href="#tracker">My Tracker</a><a href="#builder" class="hideM">Custom</a>
+    <a href="#plans" class="btn btn-primary btn-sm" style="color:#04150c">Start Saving</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">★ India's favourite savings challenge</span>
+      <h1>₹50 se shuru,<br>1 saal mein <span class="gold">₹68,900</span><br><span class="hl">— bina soche.</span></h1>
+      <p class="lead">Save ₹50 in week 1, ₹100 in week 2, ₹150 in week 3… just ₹50 more every week. In 52 weeks your gullak holds <b style="color:var(--text)">₹68,900</b>. Track every deposit here, or pick from <b style="color:var(--text)" id="heroCount">120+</b> other plans built for every salary and every goal.</p>
+      <div class="hero-cta">
+        <button class="btn btn-gold" onclick="openPlan('ladder-50-50')">Start the ₹68,900 Challenge →</button>
+        <a class="btn btn-ghost" href="#plans">Explore all plans</a>
+      </div>
+      <p class="hero-note">Free forever · No bank login · Your data stays on your device · <b>Works on phone, tablet &amp; laptop</b></p>
+    </div>
+    <div class="feature-card">
+      <div class="fc-top"><span class="fc-tag">Featured · 52 Weeks</span><span style="color:var(--muted);font-weight:700;font-size:.85rem">Week 1 = ₹50</span></div>
+      <div class="fc-total" id="fcTotal">₹0</div>
+      <p class="fc-sub">after 52 weeks, if you never touch it</p>
+      <div class="weekdots" id="weekdots"></div>
+      <div class="fc-rows">
+        <div class="fc-row"><span>Week 10 deposit</span><b>₹500</b></div>
+        <div class="fc-row"><span>Week 26 deposit</span><b>₹1,300</b></div>
+        <div class="fc-row"><span>Week 52 deposit</span><b>₹2,600</b></div>
+        <div class="fc-row"><span>Average per month</span><b>≈ ₹5,742</b></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="openPlan('ladder-50-50')">Start from January →</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num" data-count id="statPlans">0</div><div class="lbl">Savings plans to choose from</div></div>
+    <div class="stat"><div class="num">₹68,900</div><div class="lbl">Featured 52-week goal</div></div>
+    <div class="stat"><div class="num">₹10</div><div class="lbl">Smallest daily start</div></div>
+    <div class="stat"><div class="num" id="statSaved">₹0</div><div class="lbl">You have saved so far</div></div>
+  </div>
+
+  <section id="tracker">
+    <div class="sec-head"><h2>My Tracker</h2><p>Your active challenges live here. Tap any week to mark it saved — missed a week? Just complete it with the next one.</p></div>
+    <div id="trackerList"></div>
+  </section>
+
+  <section id="plans">
+    <div class="sec-head"><h2>Choose your plan</h2><p id="plansSub">Every plan is different — ladders that grow, reverse ladders that get easier, daily drops, salary-day plans, envelope challenges and goal plans up to ₹10 lakh. Filter by what fits your pocket.</p></div>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search plans… e.g. daily, 1 lakh, envelope, easy">
+      <select id="budget"><option value="0">Any budget</option><option value="100">Max ₹100 / deposit</option><option value="250">Max ₹250 / deposit</option><option value="500">Max ₹500 / deposit</option><option value="1000">Max ₹1,000 / deposit</option><option value="2500">Max ₹2,500 / deposit</option><option value="5000">Max ₹5,000 / deposit</option></select>
+      <select id="sort"><option value="pop">Sort: Popular</option><option value="totalAsc">Goal: Low → High</option><option value="totalDesc">Goal: High → Low</option><option value="easy">Easiest first</option><option value="short">Shortest first</option></select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="planGrid"></div>
+    <div class="showmore"><button class="btn btn-ghost" id="moreBtn">Show more plans ↓</button></div>
+  </section>
+
+  <section id="builder">
+    <div class="sec-head"><h2>Build your own plan</h2><p>Apni marzi, apna gullak. Set a starting amount, how much it grows, and for how long — we do the maths instantly.</p></div>
+    <div class="builder">
+      <div>
+        <div class="field"><label>Plan name</label><input id="bName" value="My Gullak Plan" maxlength="48"></div>
+        <div class="field-row">
+          <div class="field"><label>Save every</label><select id="bPeriod"><option value="week">Week</option><option value="day">Day</option><option value="biweek">2 Weeks (payday)</option><option value="month">Month</option></select></div>
+          <div class="field"><label>Number of deposits</label><input id="bCount" type="number" min="2" max="730" value="52"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>First deposit (₹)</label><input id="bStart" type="number" min="1" value="100"></div>
+          <div class="field"><label>Increase each time (₹)</label><input id="bStep" type="number" value="50"></div>
+        </div>
+        <p style="color:var(--muted);font-size:.88rem">Tip: use a negative increase for a reverse plan that starts big and gets easier.</p>
+      </div>
+      <div class="preview">
+        <div class="ps">You will save</div><div class="pt" id="bTotal">₹0</div>
+        <div class="ps" id="bSummary"></div>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="startCustom()">Start this plan →</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>The 4 golden rules</h2><p>Straight from the poster — this is all it takes.</p></div>
+    <div class="rules">
+      <div class="rule"><div class="ic">📈</div><h3>Increase slowly</h3><p>Just ₹50 more every week. Small steps you barely feel, a big total you definitely will.</p></div>
+      <div class="rule"><div class="ic">🐷</div><h3>Don't touch it</h3><p>Keep it in a separate account or a real gullak. Out of sight, growing quietly.</p></div>
+      <div class="rule"><div class="ic">✅</div><h3>Track every deposit</h3><p>Tick each week here. Watching the ring fill up is the motivation to continue.</p></div>
+      <div class="rule"><div class="ic">🔁</div><h3>Missed a week?</h3><p>No guilt. Complete it with the next week and keep the streak alive.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <b style="color:var(--text)">Gullak</b> — a free savings-challenge tracker. Gullak never touches your money: you save in your own bank account, UPI app or piggy bank, and tick it off here. Progress is stored only in this browser on this device — use Export in your tracker to keep a backup.
+  <div style="margin-top:10px">Made for savers in India · ₹50 se shuru karo, saal ke end mein khud ko thank you bolo.</div>
+</div></footer>
+
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div class="toast" id="toast"></div>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#2ee59d"/><stop offset="100%" stop-color="#ffc24b"/></linearGradient></defs></svg>
+<script>
+"use strict";
+const INR = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const $ = id => document.getElementById(id);
+const PERIOD = {day:{label:"day",plural:"days",days:1},week:{label:"week",plural:"weeks",days:7},biweek:{label:"2 weeks",plural:"paydays",days:14},month:{label:"month",plural:"months",days:30.44}};
+const ACCENTS = ["#2ee59d","#ffc24b","#4dd8ff","#b18cff","#ff8a7a","#7ae0c3"];
+
+/* ---------- Plan catalogue (120+ distinct plans) ---------- */
+const PLANS = [];
+function ladder(start, step, count){ return Array.from({length:count},(_,i)=>Math.max(0,start+step*i)); }
+function flat(amt, count){ return Array.from({length:count},()=>amt); }
+function seededShuffle(arr, seed){ const a=[...arr]; let s=seed; const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function addPlan(id,name,cat,desc,period,amounts,pop){
+  const total = amounts.reduce((a,b)=>a+b,0);
+  const max = Math.max(...amounts), min = Math.min(...amounts);
+  const difficulty = max<=150?1:max<=400?2:max<=1000?3:max<=3000?4:5;
+  PLANS.push({id,name,cat,desc,period,amounts,total,min,max,count:amounts.length,difficulty,pop:pop||0,
+    accent:ACCENTS[PLANS.length%ACCENTS.length]});
+}
+/* Featured + weekly ladders */
+addPlan("ladder-50-50","₹50 Ladder — The ₹68,900 Challenge","Weekly Ladder","The viral poster plan: ₹50 in week 1, ₹50 more every week, ₹2,600 in week 52.","week",ladder(50,50,52),100);
+[[10,10],[20,20],[25,25],[30,30],[40,40],[50,25],[50,75],[50,100],[75,25],[100,25],[100,50],[100,100],[150,50],[200,50],[200,100],[250,50],[300,100],[500,100],[500,250],[1000,100]]
+.forEach(([s,st])=>{ const a=ladder(s,st,52); addPlan(`ladder-${s}-${st}`,`₹${s} Ladder (+₹${st}/week)`,"Weekly Ladder",
+  `Start with ${INR(s)}, add ${INR(st)} more every week for a year. Ends at ${INR(a[51])} in week 52.`,"week",a,60-Math.min(40,s/25)); });
+/* Reverse ladders */
+[[260,5],[520,10],[780,15],[1040,20],[1300,25],[1560,30],[2600,50],[5200,100],[1300,50],[2600,25]]
+.forEach(([s,st])=>{ const a=ladder(s,-st,52); addPlan(`rev-${s}-${st}`,`Reverse Ladder ${INR(s)} → ${INR(a[51])}`,"Reverse Ladder",
+  `Start big at ${INR(s)} when motivation is high, then ${INR(st)} less every week. Same discipline, easier finish.`,"week",a,45); });
+/* Flat weekly */
+[50,100,150,200,250,300,400,500,600,750,1000,1250,1500,2000,2500,3000,4000,5000]
+.forEach(a=>addPlan(`flatw-${a}`,`${INR(a)} Every Week`,"Flat Weekly",
+  `No maths, no surprises — the same ${INR(a)} every single week for 52 weeks.`,"week",flat(a,52),a<=1000?55:35));
+/* Short sprints */
+[[12,250],[12,500],[12,1000],[12,2000],[26,250],[26,500],[26,1000],[26,2000],[26,3000],[8,500],[16,750],[40,500],[40,1000]]
+.forEach(([n,a])=>addPlan(`sprint-${n}-${a}`,`${n}-Week Sprint · ${INR(a)}/week`,"Sprints",
+  `A focused ${n}-week sprint at ${INR(a)} a week — perfect for a festival, trip or gadget fund.`,"week",flat(a,n),40));
+[[12,100,100],[26,50,50],[26,100,100],[12,500,100],[26,200,50]].forEach(([n,s,st])=>
+  addPlan(`sprintl-${n}-${s}-${st}`,`${n}-Week Ladder (+₹${st})`,"Sprints",
+  `Start at ${INR(s)} and climb ${INR(st)} every week for ${n} weeks.`,"week",ladder(s,st,n),38));
+/* Daily drops */
+[10,20,25,30,40,50,60,75,100,125,150,200,250,300,400,500]
+.forEach(a=>addPlan(`daily-${a}`,`${INR(a)} a Day · 365 Days`,"Daily Drops",
+  a<=30?`Less than a chai. ${INR(a)} daily for a year quietly becomes a serious amount.`:`${INR(a)} every day for 365 days — small daily habit, big year-end smile.`,"day",flat(a,365),a<=100?58:32));
+[[30,100],[30,200],[30,500],[30,1000],[60,100],[60,250],[90,100],[90,200],[100,50],[100,100],[100,200],[100,500],[200,100],[200,200]]
+.forEach(([n,a])=>addPlan(`dailyx-${n}-${a}`,`${n}-Day Drop · ${INR(a)}/day`,"Daily Drops",
+  `${INR(a)} a day for ${n} days. Short enough to never feel heavy, long enough to matter.`,"day",flat(a,n),42));
+addPlan("daily-1rupee","The ₹1 Challenge","Daily Drops","Save ₹1 on day 1, ₹2 on day 2… ₹365 on the last day. The classic that shocks everyone.","day",ladder(1,1,365),70);
+addPlan("daily-ladder30","30-Day ₹10 Ladder","Daily Drops","₹10 today, ₹20 tomorrow… ₹300 on day 30. A one-month warm-up.","day",ladder(10,10,30),44);
+addPlan("daily-ladder100","100-Day ₹5 Ladder","Daily Drops","Start at ₹5, add ₹5 daily, finish at ₹500 on day 100.","day",ladder(5,5,100),44);
+/* Monthly */
+[250,500,750,1000,1500,2000,2500,3000,4000,5000,6000,7500,10000,12500,15000,20000,25000,30000,50000]
+.forEach(a=>addPlan(`flatm-${a}`,`${INR(a)} Every Month`,"Monthly",
+  `Salary day ritual: move ${INR(a)} to savings first, spend the rest guilt-free.`,"month",flat(a,12),a<=5000?56:30));
+[[500,250],[1000,250],[1000,500],[1000,1000],[2000,500],[2000,1000],[3000,1000],[5000,1000],[5000,2500],[10000,2000],[10000,5000]]
+.forEach(([s,st])=>addPlan(`stepm-${s}-${st}`,`Monthly Step-Up ${INR(s)} (+${INR(st)})`,"Monthly",
+  `Start ${INR(s)} a month and step up by ${INR(st)} each month as your income and confidence grow.`,"month",ladder(s,st,12),46));
+[[6,1000],[6,2500],[6,5000],[24,1000],[24,2500],[24,5000],[24,10000],[36,5000]]
+.forEach(([n,a])=>addPlan(`flatmx-${n}-${a}`,`${INR(a)}/month · ${n} Months`,"Monthly",
+  `${INR(a)} monthly for ${n} months — a ${n<=6?"half-year":"long-term"} commitment that builds real wealth.`,"month",flat(a,n),36));
+/* Payday (biweekly) */
+[250,500,750,1000,1500,2000,2500,3000,5000,7500,10000]
+.forEach(a=>addPlan(`pay-${a}`,`Payday Plan · ${INR(a)}`,"Payday",
+  `Every 2 weeks, the moment salary lands, move ${INR(a)} aside. 26 paydays, zero willpower needed.`,"biweek",flat(a,26),48));
+[[250,100],[500,100],[500,250],[1000,250]].forEach(([s,st])=>
+  addPlan(`payl-${s}-${st}`,`Payday Ladder ${INR(s)} (+${INR(st)})`,"Payday",
+  `Start ${INR(s)} per payday and add ${INR(st)} more every payday.`,"biweek",ladder(s,st,26),40));
+/* Goal plans */
+[10000,15000,25000,40000,50000,75000,100000,160000,200000,250000,320000,500000,750000,1000000]
+.forEach(t=>{ const per=Math.ceil(t/12/10)*10; addPlan(`goal12-${t}`,`Goal: ${INR(t)} in 12 Months`,"Goal Plans",
+  `Want ${INR(t)} by this time next year? That's ${INR(per)} a month. Done.`,"month",flat(per,12),52); });
+[12000,25000,50000,68900,100000,200000,300000,500000]
+.forEach(t=>{ const per=Math.ceil(t/52/10)*10; addPlan(`goal52-${t}`,`Goal: ${INR(t)} in 52 Weeks`,"Goal Plans",
+  `Reach ${INR(t)} in a year with a flat ${INR(per)} every week.`,"week",flat(per,52),50); });
+[[50000,6],[100000,6],[25000,3],[100000,24],[500000,24],[1000000,36]].forEach(([t,n])=>{
+  const per=Math.ceil(t/n/10)*10; addPlan(`goalx-${t}-${n}`,`Goal: ${INR(t)} in ${n} Months`,"Goal Plans",
+  `${INR(per)} a month for ${n} months gets you to ${INR(t)}.`,"month",flat(per,n),44); });
+/* Envelope challenges */
+[1,2,3,5,10,20].forEach(m=>{ const a=seededShuffle(Array.from({length:100},(_,i)=>(i+1)*m),42+m);
+  addPlan(`env-${m}`,`100 Envelope Challenge ${m>1?"×"+m:""}`,"Envelope",
+  `100 envelopes numbered ${INR(m)} to ${INR(100*m)}. Pick one at random each time, save that amount, tick it off.`,"week",a,62); });
+[10,20,50].forEach(m=>{ const a=seededShuffle(Array.from({length:52},(_,i)=>(i+1)*m),7+m);
+  addPlan(`env52-${m}`,`52 Envelope Shuffle ×${m}`,"Envelope",
+  `52 shuffled envelopes from ${INR(m)} to ${INR(52*m)} — one surprise amount every week.`,"week",a,48); });
+/* Named lifestyle plans */
+addPlan("chai","Chai Money Saver","Daily Drops","Skip one ₹35 chai a day and save it instead. Your future self says thanks.","day",flat(35,365),65);
+addPlan("weekend","Weekend Saver","Flat Weekly","₹110 on Saturday + ₹110 on Sunday, tracked as one ₹220 weekly deposit.","week",flat(220,52),47);
+addPlan("diwali","Diwali Fund · 40 Weeks","Sprints","₹450 a week for 40 weeks so Diwali shopping never touches your salary.","week",flat(450,40),49);
+addPlan("emergency","Emergency Fund Builder","Monthly","₹2,750 a month for a year builds a ₹33,000 safety cushion.","month",flat(2750,12),57);
+addPlan("student","Student Pocket-Money Plan","Weekly Ladder","Start with just ₹15, add ₹15 weekly. Built for pocket money and first stipends.","week",ladder(15,15,52),53);
+addPlan("salary10k","₹10,000 Salary Saver + Bonus Month","Monthly","₹10,000 from every salary, and double in the bonus month — ₹1.3 lakh in a year.","month",[...flat(10000,11),20000],66);
+
+const CATS = ["All", ...new Set(PLANS.map(p=>p.cat))];
+const planById = id => PLANS.find(p=>p.id===id);
+
+/* ---------- State ---------- */
+const LS_KEY = "gullak_v1";
+let state = {active:[]};
+try{ state = JSON.parse(localStorage.getItem(LS_KEY)) || {active:[]}; }catch(e){ state={active:[]}; }
+function saveState(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+
+/* ---------- Dates ---------- */
+function addPeriod(date, period, n){
+  const d = new Date(date);
+  if(period==="day") d.setDate(d.getDate()+n);
+  else if(period==="week") d.setDate(d.getDate()+7*n);
+  else if(period==="biweek") d.setDate(d.getDate()+14*n);
+  else if(period==="month") d.setMonth(d.getMonth()+n);
+  return d;
+}
+const fmtDate = d => d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+function nextJan1(){ const now=new Date(); return (now.getMonth()===11||now.getMonth()===0)
+  ? `${now.getMonth()===11?now.getFullYear()+1:now.getFullYear()}-01-01`
+  : now.toISOString().slice(0,10); }
+
+/* ---------- Toast + confetti ---------- */
+let toastTimer;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),3400); }
+function confetti(){
+  const c=$("confetti"),x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
+  const cols=["#2ee59d","#ffc24b","#4dd8ff","#ff8a7a","#b18cff","#ffffff"];
+  const parts=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,
+    w:6+Math.random()*7,h:8+Math.random()*9,vy:2.4+Math.random()*3.4,vx:-1.6+Math.random()*3.2,
+    r:Math.random()*Math.PI,vr:-.12+Math.random()*.24,col:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0=performance.now();
+  (function frame(t){ x.clearRect(0,0,c.width,c.height);
+    parts.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin(t/300+p.r)*1.2;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+    if(t-t0<3200) requestAnimationFrame(frame); else x.clearRect(0,0,c.width,c.height);
+  })(t0);
+}
+
+/* ---------- Plan explorer ---------- */
+let activeCat="All", showCount=24;
+function difficultyDots(d){ return "●".repeat(d)+"○".repeat(5-d); }
+function planCard(p){
+  const per = PERIOD[p.period].label;
+  const range = p.min===p.max ? `${INR(p.min)} / ${per}` : `${INR(p.min)} → ${INR(p.max)} / ${per}`;
+  return `<article class="plan" style="--accent:${p.accent}">
+    <span class="cat">${p.cat}</span><h3>${p.name}</h3><p class="desc">${p.desc}</p>
+    <div class="total">${INR(p.total)} <small>total goal</small></div>
+    <div class="meta"><span>${range}</span><span>${p.count} deposits</span>
+    <span title="Difficulty">Effort <span class="dots">${difficultyDots(p.difficulty)}</span></span></div>
+    <div class="actions"><button class="btn btn-ghost btn-sm" onclick="openPlan('${p.id}')">Schedule</button>
+    <button class="btn btn-primary btn-sm" onclick="openPlan('${p.id}',true)">Start →</button></div></article>`;
+}
+function filteredPlans(){
+  const q=$("q").value.trim().toLowerCase(), budget=+$("budget").value, sort=$("sort").value;
+  let list=PLANS.filter(p=>(activeCat==="All"||p.cat===activeCat)
+    && (!budget||p.max<=budget)
+    && (!q||(p.name+" "+p.cat+" "+p.desc+" "+p.total).toLowerCase().includes(q)));
+  if(sort==="totalAsc")list.sort((a,b)=>a.total-b.total);
+  else if(sort==="totalDesc")list.sort((a,b)=>b.total-a.total);
+  else if(sort==="easy")list.sort((a,b)=>a.difficulty-b.difficulty||a.max-b.max);
+  else if(sort==="short")list.sort((a,b)=>(a.count*PERIOD[a.period].days)-(b.count*PERIOD[b.period].days));
+  else list.sort((a,b)=>b.pop-a.pop);
+  return list;
+}
+function renderPlans(){
+  const list=filteredPlans();
+  $("planGrid").innerHTML = list.length ? list.slice(0,showCount).map(planCard).join("")
+    : `<div class="empty" style="grid-column:1/-1"><div class="big">🐷</div>No plan matches that filter. Try a bigger budget or another category.</div>`;
+  $("moreBtn").style.display = list.length>showCount ? "" : "none";
+  $("moreBtn").textContent = `Show more plans (${list.length-showCount} remaining) ↓`;
+  $("plansSub").textContent = `Showing ${Math.min(showCount,list.length)} of ${list.length} plans${activeCat!=="All"?" in "+activeCat:""} — ${PLANS.length} different plans in total, from ₹10 a day to ₹10 lakh goals.`;
+}
+function renderChips(){
+  $("chips").innerHTML = CATS.map(c=>`<button class="chip ${c===activeCat?"on":""}" onclick="setCat('${c}')">${c} ${c==="All"?"("+PLANS.length+")":""}</button>`).join("");
+}
+function setCat(c){ activeCat=c; showCount=24; renderChips(); renderPlans(); }
+$("q").addEventListener("input",()=>{showCount=24;renderPlans();});
+$("budget").addEventListener("change",()=>{showCount=24;renderPlans();});
+$("sort").addEventListener("change",renderPlans);
+$("moreBtn").addEventListener("click",()=>{showCount+=24;renderPlans();});
+
+/* ---------- Plan modal / start ---------- */
+let modalPlan=null;
+function openPlan(id, focusStart){
+  const p=planById(id); if(!p)return; modalPlan=p;
+  const per=PERIOD[p.period];
+  const startDefault = p.id==="ladder-50-50" ? nextJan1() : new Date().toISOString().slice(0,10);
+  const rows=p.amounts.map((a,i)=>`<div><span>${per.label} ${i+1}</span><b>${INR(a)}</b></div>`).join("");
+  $("modalBox").innerHTML=`
+    <button class="close" onclick="closeModal()" aria-label="Close">✕</button>
+    <span class="cat" style="font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:${p.accent}">${p.cat}</span>
+    <h3>${p.name}</h3><p style="color:var(--muted)">${p.desc}</p>
+    <div class="tc-nums">
+      <div class="tc-num"><div class="v">${INR(p.total)}</div><div class="k">Total goal</div></div>
+      <div class="tc-num"><div class="v">${p.count}</div><div class="k">Deposits</div></div>
+      <div class="tc-num"><div class="v">${INR(p.min)}${p.min!==p.max?" → "+INR(p.max):""}</div><div class="k">Per ${per.label}</div></div>
+      <div class="tc-num"><div class="v">${INR(p.total/p.count)}</div><div class="k">Average</div></div>
+    </div>
+    <label style="font-weight:700;color:var(--muted);font-size:.9rem">Full schedule</label>
+    <div class="sched">${rows}</div>
+    <div class="field"><label>Start date ${p.id==="ladder-50-50"?"(January plan — change if you like)":""}</label>
+    <input type="date" id="startDate" value="${startDefault}"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="startPlan()">Start this plan — save ${INR(p.total)} →</button>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:12px;text-align:center">Free · No sign-up · Progress saved on this device</p>`;
+  $("modalBg").classList.add("open"); document.body.style.overflow="hidden";
+  if(focusStart) setTimeout(()=>$("startDate")?.focus(),350);
+}
+function closeModal(){ $("modalBg").classList.remove("open"); document.body.style.overflow=""; }
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+
+function startPlan(){
+  const p=modalPlan; if(!p)return;
+  const start=$("startDate").value||new Date().toISOString().slice(0,10);
+  state.active.unshift({uid:Date.now().toString(36),planId:p.id,name:p.name,cat:p.cat,period:p.period,
+    amounts:[...p.amounts],startDate:start,done:{},created:new Date().toISOString()});
+  saveState(); closeModal(); renderTracker(); confetti();
+  toast(`🎉 ${p.name} started! First deposit ${INR(p.amounts[0])} on ${fmtDate(new Date(start+"T00:00:00"))}.`);
+  document.getElementById("tracker").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------- Tracker ---------- */
+function trackerStats(t){
+  const total=t.amounts.reduce((a,b)=>a+b,0);
+  const doneIdx=Object.keys(t.done).map(Number);
+  const saved=doneIdx.reduce((s,i)=>s+(t.amounts[i]||0),0);
+  const nextIdx=t.amounts.findIndex((_,i)=>!(i in t.done));
+  const start=new Date(t.startDate+"T00:00:00");
+  const today=new Date(); today.setHours(0,0,0,0);
+  let overdue=0, streak=0;
+  t.amounts.forEach((_,i)=>{ if(addPeriod(start,t.period,i)<today && !(i in t.done)) overdue++; });
+  for(let i=0;i<t.amounts.length;i++){ if(i in t.done) streak++; else if(addPeriod(start,t.period,i)<today) streak=0; else break; }
+  return {total,saved,left:total-saved,doneCount:doneIdx.length,nextIdx,overdue,streak,
+    pct:total?Math.round(saved/total*100):0,start,
+    endDate:addPeriod(start,t.period,t.amounts.length-1)};
+}
+function renderTracker(){
+  const box=$("trackerList");
+  const grandSaved=state.active.reduce((s,t)=>s+trackerStats(t).saved,0);
+  $("statSaved").textContent=INR(grandSaved);
+  if(!state.active.length){
+    box.innerHTML=`<div class="empty"><div class="big">🐷</div>
+      <b style="color:var(--text)">Your gullak is empty — for now.</b><br>
+      Start the ₹50 ladder below, or pick any of the ${PLANS.length} plans. It takes 10 seconds.
+      <div style="margin-top:18px"><button class="btn btn-gold" onclick="openPlan('ladder-50-50')">Start ₹50 → ₹68,900 Challenge</button></div></div>`;
+    return;
+  }
+  box.innerHTML=state.active.map(t=>{
+    const s=trackerStats(t), per=PERIOD[t.period];
+    const R=56, C=2*Math.PI*R, off=C*(1-s.pct/100);
+    const next = s.nextIdx>=0 ? {amt:t.amounts[s.nextIdx],date:addPeriod(s.start,t.period,s.nextIdx),idx:s.nextIdx} : null;
+    const badges=[[1,"First deposit 🌱"],[10,"10% club 🎯"],[25,"Quarter done 🔥"],[50,"Halfway hero 🏆"],[75,"75% — almost! 🚀"],[100,"Goal complete 👑"]]
+      .map(([th,label])=>`<span class="badge ${s.pct>=th?"earned":""}">${label}</span>`).join("");
+    const deps=t.amounts.map((a,i)=>{
+      const d=addPeriod(s.start,t.period,i), today=new Date(); today.setHours(0,0,0,0);
+      const cls=(i in t.done)?"done":(i===s.nextIdx?"due":(d<today?"overdue":""));
+      return `<button class="dep ${cls}" onclick="toggleDep('${t.uid}',${i})" title="${fmtDate(d)}">
+        <div class="w">${per.label} ${i+1} ${i in t.done?"✓":""}</div><div class="a">${INR(a)}</div>
+        <div class="d">${d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</div></button>`;
+    }).join("");
+    return `<article class="tracker-card">
+      <div class="tc-head">
+        <div class="ringwrap"><svg width="132" height="132" viewBox="0 0 132 132">
+          <circle class="ring-bg" cx="66" cy="66" r="${R}"/><circle class="ring-fg" cx="66" cy="66" r="${R}"
+          stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg>
+          <div class="ring-center"><div class="pct">${s.pct}%</div><div class="of">OF ${INR(s.total)}</div></div></div>
+        <div class="tc-main"><h3>${t.name}</h3>
+          <p class="tc-sub">${fmtDate(s.start)} → ${fmtDate(s.endDate)} · ${s.doneCount}/${t.amounts.length} deposits done
+          ${s.overdue?` · <b style="color:var(--red)">${s.overdue} overdue — complete with the next one</b>`:""}
+          ${s.streak>1?` · 🔥 ${s.streak} in a row`:""}</p>
+          <div class="tc-nums">
+            <div class="tc-num"><div class="v" style="color:var(--green)">${INR(s.saved)}</div><div class="k">Saved</div></div>
+            <div class="tc-num"><div class="v">${INR(s.left)}</div><div class="k">Remaining</div></div>
+            <div class="tc-num"><div class="v">${INR(s.total)}</div><div class="k">Goal</div></div>
+            <div class="tc-num"><div class="v">${t.amounts.length-s.doneCount}</div><div class="k">Deposits left</div></div>
+          </div></div>
+      </div>
+      ${next?`<div class="nextdue"><div><div style="font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--gold)">NEXT DEPOSIT · ${per.label.toUpperCase()} ${next.idx+1}</div>
+        <div class="amt">${INR(next.amt)}</div><div class="when">Due ${fmtDate(next.date)}</div></div>
+        <button class="btn btn-primary" onclick="toggleDep('${t.uid}',${next.idx})">I saved it ✓</button></div>`
+      :`<div class="nextdue"><div class="amt">👑 Goal complete — ${INR(s.total)} saved!</div></div>`}
+      <div class="bar"><i style="width:${s.pct}%"></i></div>
+      <div class="dep-grid">${deps}</div>
+      <div class="badges">${badges}</div>
+      <div class="tc-actions">
+        <button class="btn btn-ghost btn-sm" onclick="exportCSV('${t.uid}')">⬇ Export CSV</button>
+        <button class="btn btn-ghost btn-sm" onclick="sharePlan('${t.uid}')">↗ Share progress</button>
+        <button class="btn btn-ghost btn-sm" onclick="resetPlan('${t.uid}')">↺ Reset ticks</button>
+        <button class="btn btn-ghost btn-sm" style="color:var(--red)" onclick="removePlan('${t.uid}')">✕ Remove plan</button>
+      </div></article>`;
+  }).join("");
+}
+function toggleDep(uid,i){
+  const t=state.active.find(x=>x.uid===uid); if(!t)return;
+  const before=trackerStats(t).pct;
+  if(i in t.done){ delete t.done[i]; toast(`Unmarked ${PERIOD[t.period].label} ${i+1} (${INR(t.amounts[i])}).`); }
+  else{ t.done[i]=new Date().toISOString();
+    const after=trackerStats(t);
+    if(after.pct>=100){ confetti(); toast(`👑 GOAL COMPLETE! You saved ${INR(after.total)}!`); }
+    else if([25,50,75].some(th=>before<th&&after.pct>=th)){ confetti(); toast(`🏆 ${after.pct}% done — ${INR(after.saved)} saved. Keep going!`); }
+    else toast(`✅ ${INR(t.amounts[i])} saved! Total ${INR(after.saved)} (${after.pct}%).`); }
+  saveState(); renderTracker();
+}
+function resetPlan(uid){ const t=state.active.find(x=>x.uid===uid);
+  if(t&&confirm(`Reset all ticks for "${t.name}"? The plan stays, progress goes to zero.`)){t.done={};saveState();renderTracker();toast("Progress reset.");} }
+function removePlan(uid){ const t=state.active.find(x=>x.uid===uid);
+  if(t&&confirm(`Remove "${t.name}" from your tracker?`)){state.active=state.active.filter(x=>x.uid!==uid);saveState();renderTracker();toast("Plan removed.");} }
+function exportCSV(uid){
+  const t=state.active.find(x=>x.uid===uid); if(!t)return;
+  const start=new Date(t.startDate+"T00:00:00"); let cum=0;
+  const rows=[["Deposit","Date","Amount (INR)","Cumulative (INR)","Done"]];
+  t.amounts.forEach((a,i)=>{cum+=a;rows.push([i+1,addPeriod(start,t.period,i).toISOString().slice(0,10),a,cum,(i in t.done)?"Yes":"No"]);});
+  const blob=new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download=t.name.replace(/[^a-z0-9]+/gi,"-")+".csv"; a.click(); URL.revokeObjectURL(a.href);
+  toast("CSV downloaded — full schedule with dates.");
+}
+async function sharePlan(uid){
+  const t=state.active.find(x=>x.uid===uid); if(!t)return; const s=trackerStats(t);
+  const text=`🐷 I'm doing "${t.name}" on Gullak — saved ${INR(s.saved)} of ${INR(s.total)} (${s.pct}%) so far! ₹50 se shuru, 1 saal mein ₹68,900. Join me: ${location.href}`;
+  if(navigator.share){ try{await navigator.share({title:"My Gullak savings",text,url:location.href});}catch(e){} }
+  else{ await navigator.clipboard.writeText(text).catch(()=>{}); toast("Progress copied — paste it anywhere to share."); }
+}
+
+/* ---------- Custom builder ---------- */
+function builderAmounts(){
+  const count=Math.min(730,Math.max(2,+$("bCount").value||52));
+  const start=Math.max(0,+$("bStart").value||0), step=+$("bStep").value||0;
+  return ladder(start,step,count).map(a=>Math.max(0,Math.round(a)));
+}
+function renderBuilder(){
+  const a=builderAmounts(), total=a.reduce((x,y)=>x+y,0), per=PERIOD[$("bPeriod").value].label;
+  $("bTotal").textContent=INR(total);
+  $("bSummary").textContent=`${a.length} deposits · ${INR(a[0])} first → ${INR(a[a.length-1])} last · avg ${INR(total/a.length)}/${per}`;
+}
+["bName","bPeriod","bCount","bStart","bStep"].forEach(id=>$(id).addEventListener("input",renderBuilder));
+function startCustom(){
+  const a=builderAmounts();
+  if(a.some(x=>x<=0)){toast("Every deposit must be above ₹0 — adjust start/increase.");return;}
+  state.active.unshift({uid:Date.now().toString(36),planId:"custom",name:$("bName").value.trim()||"My Gullak Plan",
+    cat:"Custom",period:$("bPeriod").value,amounts:a,startDate:new Date().toISOString().slice(0,10),done:{},created:new Date().toISOString()});
+  saveState(); renderTracker(); confetti(); toast("🎉 Your custom plan is live in My Tracker!");
+  document.getElementById("tracker").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------- Hero + init ---------- */
+(function init(){
+  $("statPlans").textContent=PLANS.length+"+";
+  $("heroCount").textContent=PLANS.length+"+";
+  $("weekdots").innerHTML=Array.from({length:52},(_,i)=>
+    `<div class="wd ${i<13?"hot":""}" title="Week ${i+1}: ${INR(50*(i+1))}">${i+1}</div>`).join("");
+  let n=0; const target=68900, t0=performance.now();
+  (function count(t){ const p=Math.min(1,(t-t0)/1800); n=Math.round(target*(1-Math.pow(1-p,3)));
+    $("fcTotal").textContent=INR(n); if(p<1)requestAnimationFrame(count); })(t0);
+  const cf=$("coinfield");
+  for(let i=0;i<16;i++){ const c=document.createElement("div"); c.className="coin"; c.textContent="₹";
+    const size=22+Math.random()*38; c.style.width=c.style.height=size+"px"; c.style.fontSize=size*.5+"px";
+    c.style.left=Math.random()*100+"%"; c.style.animationDuration=(16+Math.random()*22)+"s";
+    c.style.animationDelay=(-Math.random()*24)+"s"; cf.appendChild(c); }
+  renderChips(); renderPlans(); renderTracker(); renderBuilder();
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>
